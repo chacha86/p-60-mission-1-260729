@@ -119,6 +119,12 @@ WHERE ENAME = 'KING';
 
 
 #9. 사원들 중 이름이 S로 시작하는 사원의 사원번호와 이름을 조회하시오. (hint : like)
+SELECT
+	EMPNO AS '사원번호',
+	ENAME AS '이름'
+FROM EMP
+WHERE ENAME LIKE 'S%';
+
 
 
 #10. 사원 이름에 T가 포함된 사원의 사원번호와 이름을 조회하시오. (hint : like)
