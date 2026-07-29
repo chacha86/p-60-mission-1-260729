@@ -137,6 +137,22 @@ WHERE ENAME LIKE '%T%';
 
 
 #11. 커미션이 300, 500, 1400 인 사원의 사번,이름,커미션을 조회하시오. (hint : OR, in )
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	COMM AS '커미션'
+FROM EMP
+WHERE COMM  = 300
+   OR COMM = 500
+   OR COMM = 1400;
+
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	COMM AS '커미션'
+FROM EMP
+WHERE COMM IN (300, 500, 1400);
+
 
 
 #12. 월급여가 1200 에서 3500 사이의 사원의 사번,이름,월급여를 조회하시오. (hint : AND, between)
