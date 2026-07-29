@@ -372,3 +372,9 @@ FROM EMP;
 
 
 #28. 이름,직속상사이름을 조회하시오.(단 직속 상사가 없는 사람도 직속상사 결과가 null값으로 나와야 함) (hint : outer join)
+SELECT
+	EMP.ENAME AS '이름',
+	SUB_EMP.ENAME AS '직속상사이름'
+FROM EMP
+LEFT OUTER JOIN EMP AS SUB_EMP
+			 ON EMP.MGR = SUB_EMP.EMPNO;
