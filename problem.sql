@@ -203,6 +203,26 @@ WHERE DEPTNO <> 30;
 
 
 #15. 커미션이 300, 500, 1400 이 모두 아닌 사원의 사번,이름,커미션을 조회하시오. (hint : not in)
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	COMM AS '커미션'
+FROM EMP
+WHERE (
+		COMM != 300
+		AND COMM != 500
+		AND COMM != 1400
+	  )
+   OR COMM IS NULL;
+
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	COMM AS '커미션'
+FROM EMP
+WHERE COMM NOT IN (300, 500, 1400)
+   OR COMM IS NULL;
+
 
 
 #16. 이름에 S가 포함되지 않는 사원의 사번,이름을 조회하시오. (hint : not like)
