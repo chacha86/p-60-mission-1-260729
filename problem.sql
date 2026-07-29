@@ -235,6 +235,21 @@ WHERE ENAME NOT LIKE '%S%';
 
 
 #17. 급여가 1200보다 미만이거나 3700 초과하는 사원의 사번,이름,월급여를 조회하시오. (hint : not, between)
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	SAL AS '월급여'
+FROM EMP
+WHERE SAL < 1200
+   OR SAL > 3700;
+
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	SAL AS '월급여'
+FROM EMP
+WHERE SAL NOT BETWEEN 1200 AND 3700;
+
 
 
 #18. 직속상사가 NULL 인 사원의 이름과 직급을 조회하시오. (hint : is null, is not null)
