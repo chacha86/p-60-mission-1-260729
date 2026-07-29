@@ -273,6 +273,19 @@ GROUP BY EMP.DEPTNO;
 
 
 #20. 부서별 전체 사원수와 커미션을 받는 사원들의 수를 구하는 쿼리 (hint : group by, count())
+SELECT 
+	COUNT(*) AS '사원수',
+	COUNT(
+		CASE
+			WHEN EMP.COMM > 0 THEN TRUE
+			ELSE NULL
+		END
+	) AS '커미션을 받는 사원수'
+FROM EMP
+INNER JOIN DEPT
+		ON EMP.DEPTNO = DEPT.DEPTNO
+GROUP BY EMP.DEPTNO;
+
 
 
 #21. 부서별 최대 급여와 최소 급여를 구하는 쿼리 (hint : group by, min(), max())
