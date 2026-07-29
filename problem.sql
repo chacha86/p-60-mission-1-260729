@@ -92,6 +92,9 @@ FROM EMP;
 
 
 #5. 총 사원수를 구하시오. (hint : count)
+SELECT COUNT(EMPNO) AS '총 사원수'
+FROM EMP;
+
 
 
 #6. 부서번호가 10인 사원을 조회하시오.
