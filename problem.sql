@@ -336,6 +336,14 @@ INNER JOIN DEPT
 
 
 #25. 이름,월급여,월급여등급을 조회하시오. (hint : inner join, between)
+SELECT
+	ENAME AS '이름',
+	SAL AS '월급여',
+	GRADE AS '월급여등급'
+FROM EMP
+INNER JOIN SALGRADE
+		ON SAL BETWEEN SALGRADE.LOSAL AND SALGRADE.HISAL;
+
 
 
 #26. 이름,부서명,월급여등급을 조회하시오. 
