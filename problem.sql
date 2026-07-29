@@ -112,6 +112,10 @@ WHERE SAL >= 2500;
 
 
 #8. 이름이 'KING'인 사원을 조회하시오.
+SELECT *
+FROM EMP
+WHERE ENAME = 'KING';
+
 
 
 #9. 사원들 중 이름이 S로 시작하는 사원의 사원번호와 이름을 조회하시오. (hint : like)
