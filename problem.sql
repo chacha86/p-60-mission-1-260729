@@ -253,6 +253,12 @@ WHERE SAL NOT BETWEEN 1200 AND 3700;
 
 
 #18. 직속상사가 NULL 인 사원의 이름과 직급을 조회하시오. (hint : is null, is not null)
+SELECT
+	ENAME AS '이름',
+	JOB AS '직급'
+FROM EMP
+WHERE MGR IS NULL;
+
 
 
 #19. 부서별 평균월급여를 구하는 쿼리 (hint : group by, avg())
