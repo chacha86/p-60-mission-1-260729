@@ -313,6 +313,16 @@ HAVING AVG(SAL) > 2000;
 
 
 #23. 월급여가 1000 이상인 사원만을 대상으로 부서별로 월급여 평균을 구하라. 단, 평균값이 2000 이상인 레코드만 구하라. (hint : group by, having)
+SELECT
+	DNAME AS '부서명',
+	AVG(SAL) AS '월급여 평균'
+FROM EMP
+INNER JOIN DEPT
+		ON EMP.DEPTNO = DEPT.DEPTNO
+WHERE SAL > 1000
+GROUP BY EMP.DEPTNO
+HAVING AVG(SAL) > 2000;
+
 
 
 #24. 사원명과 부서명을 조회하시오. (hint : inner join)
