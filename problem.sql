@@ -128,6 +128,12 @@ WHERE ENAME LIKE 'S%';
 
 
 #10. 사원 이름에 T가 포함된 사원의 사원번호와 이름을 조회하시오. (hint : like)
+SELECT
+	EMPNO AS '사원번호',
+	ENAME AS '이름'
+FROM EMP
+WHERE ENAME LIKE '%T%';
+
 
 
 #11. 커미션이 300, 500, 1400 인 사원의 사번,이름,커미션을 조회하시오. (hint : OR, in )
