@@ -326,6 +326,13 @@ HAVING AVG(SAL) > 2000;
 
 
 #24. 사원명과 부서명을 조회하시오. (hint : inner join)
+SELECT
+	ENAME AS '사원명',
+	DNAME AS '부서명'
+FROM EMP
+INNER JOIN DEPT
+		ON EMP.DEPTNO = DEPT.DEPTNO;
+
 
 
 #25. 이름,월급여,월급여등급을 조회하시오. (hint : inner join, between)
