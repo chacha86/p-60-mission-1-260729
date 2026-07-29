@@ -186,6 +186,20 @@ WHERE JOB = 'MANAGER'
 
 
 #14. 부서번호가 30인 아닌 사원의 사번,이름,부서번호를 조회하시오. (not)
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	DEPTNO AS '부서번호'
+FROM EMP
+WHERE DEPTNO != 30;
+
+SELECT 
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	DEPTNO AS '부서번호'
+FROM EMP
+WHERE DEPTNO <> 30;
+
 
 
 #15. 커미션이 300, 500, 1400 이 모두 아닌 사원의 사번,이름,커미션을 조회하시오. (hint : not in)
