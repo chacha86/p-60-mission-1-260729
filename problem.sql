@@ -78,6 +78,11 @@ FROM EMP;
 
 
 #3. 사원번호와 이름을 조회하시오.
+SELECT
+	EMPNO AS '사원번호',
+	ENAME AS '이름'
+FROM EMP;
+
 
 
 #4. 사원테이블에 있는 직책의 목록을 조회하시오. (hint : distinct, group by)
