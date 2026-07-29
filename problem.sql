@@ -70,6 +70,11 @@ FROM EMP;
 
 
 #2. 사원명과 입사일을 조회하시오.
+SELECT 
+	ENAME AS '사원명', 
+	HIREDATE AS '입사일'
+FROM EMP;
+
 
 
 #3. 사원번호와 이름을 조회하시오.
