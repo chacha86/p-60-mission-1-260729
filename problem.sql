@@ -262,6 +262,14 @@ WHERE MGR IS NULL;
 
 
 #19. 부서별 평균월급여를 구하는 쿼리 (hint : group by, avg())
+SELECT 
+	DNAME AS '부서명',
+	AVG(SAL) AS '평균월급여'
+FROM EMP
+INNER JOIN DEPT
+		ON EMP.DEPTNO = DEPT.DEPTNO
+GROUP BY EMP.DEPTNO;
+
 
 
 #20. 부서별 전체 사원수와 커미션을 받는 사원들의 수를 구하는 쿼리 (hint : group by, count())
