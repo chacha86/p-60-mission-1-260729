@@ -226,6 +226,12 @@ WHERE COMM NOT IN (300, 500, 1400)
 
 
 #16. 이름에 S가 포함되지 않는 사원의 사번,이름을 조회하시오. (hint : not like)
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름'
+FROM EMP
+WHERE ENAME NOT LIKE '%S%';
+
 
 
 #17. 급여가 1200보다 미만이거나 3700 초과하는 사원의 사번,이름,월급여를 조회하시오. (hint : not, between)
