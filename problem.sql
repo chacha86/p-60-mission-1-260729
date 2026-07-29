@@ -289,6 +289,15 @@ GROUP BY EMP.DEPTNO;
 
 
 #21. 부서별 최대 급여와 최소 급여를 구하는 쿼리 (hint : group by, min(), max())
+SELECT 
+	DNAME AS '부서명',
+	MAX(SAL) AS '최대 급여',
+	MIN(SAL) AS '최소 급여'
+FROM EMP
+INNER JOIN DEPT
+		ON EMP.DEPTNO = DEPT.DEPTNO
+GROUP BY EMP.DEPTNO;
+
 
 
 #22. 부서별로 급여 평균 (단, 부서별 급여 평균이 2000 이상만) (hint : group by, having)
