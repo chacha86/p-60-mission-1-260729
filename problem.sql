@@ -156,6 +156,21 @@ WHERE COMM IN (300, 500, 1400);
 
 
 #12. 월급여가 1200 에서 3500 사이의 사원의 사번,이름,월급여를 조회하시오. (hint : AND, between)
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	SAL AS '원급여'
+FROM EMP
+WHERE SAL >= 1200
+  AND SAL <= 3500;
+
+SELECT
+	EMPNO AS '사번',
+	ENAME AS '이름',
+	SAL AS '월급여'
+FROM EMP
+WHERE SAL BETWEEN 1200 AND 3500;
+
 
 
 #13. 직급이 매니저이고 부서번호가 30번인 사원의 이름,사번,직급,부서번호를 조회하시오. 
