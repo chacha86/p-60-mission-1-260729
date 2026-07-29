@@ -86,6 +86,9 @@ FROM EMP;
 
 
 #4. 사원테이블에 있는 직책의 목록을 조회하시오. (hint : distinct, group by)
+SELECT DISTINCT JOB
+FROM EMP;
+
 
 
 #5. 총 사원수를 구하시오. (hint : count)
