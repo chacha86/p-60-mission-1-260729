@@ -360,5 +360,15 @@ INNER JOIN SALGRADE
 
 
 #27. 이름,직속상사이름을 조회하시오. (hint : self join)
+SELECT
+	ENAME AS '이름',
+	(
+		SELECT ENAME
+		FROM EMP AS SUB_EMP
+		WHERE EMP.MGR = SUB_EMP.EMPNO
+	) AS '직속상사이름'
+FROM EMP;
+
+
 
 #28. 이름,직속상사이름을 조회하시오.(단 직속 상사가 없는 사람도 직속상사 결과가 null값으로 나와야 함) (hint : outer join)
