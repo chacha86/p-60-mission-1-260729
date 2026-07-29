@@ -98,6 +98,10 @@ FROM EMP;
 
 
 #6. 부서번호가 10인 사원을 조회하시오.
+SELECT *
+FROM EMP
+WHERE DEPTNO = 10;
+
 
 
 #7. 월급여가 2500이상 되는 사원을 조회하시오.
