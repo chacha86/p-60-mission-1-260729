@@ -174,6 +174,15 @@ WHERE SAL BETWEEN 1200 AND 3500;
 
 
 #13. 직급이 매니저이고 부서번호가 30번인 사원의 이름,사번,직급,부서번호를 조회하시오. 
+SELECT
+	ENAME AS '이름',
+	EMPNO AS '사번',
+	JOB AS '직급',
+	DEPTNO AS '부서번호'
+FROM EMP
+WHERE JOB = 'MANAGER'
+  AND DEPTNO = 30;
+
 
 
 #14. 부서번호가 30인 아닌 사원의 사번,이름,부서번호를 조회하시오. (not)
