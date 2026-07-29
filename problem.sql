@@ -105,6 +105,10 @@ WHERE DEPTNO = 10;
 
 
 #7. 월급여가 2500이상 되는 사원을 조회하시오.
+SELECT *
+FROM EMP
+WHERE SAL >= 2500;
+
 
 
 #8. 이름이 'KING'인 사원을 조회하시오.
