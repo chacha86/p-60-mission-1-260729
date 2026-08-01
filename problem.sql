@@ -64,83 +64,154 @@ INSERT INTO SALGRADE VALUES (5,3001,9999);
 
 -- ===== 연습 문제 (각 문제 아래에 답을 작성) =====
 #1. 사원 테이블의 모든 레코드를 조회하시오.
-
+SELECT
+	*
+FROM
+	EMP;
 
 #2. 사원명과 입사일을 조회하시오.
-
+SELECT
+	ename 사원명,
+	hiredate 입사일
+FROM
+	emp;
 
 #3. 사원번호와 이름을 조회하시오.
-
+SELECT
+	empno 사원번호, ename 이름
+FROM
+	emp;
 
 #4. 사원테이블에 있는 직책의 목록을 조회하시오. (hint : distinct, group by)
-
+SELECT DISTINCT job
+FROM emp;
 
 #5. 총 사원수를 구하시오. (hint : count)
-
+SELECT count(*)
+FROM emp;
 
 #6. 부서번호가 10인 사원을 조회하시오.
-
+SELECT deptno 부서번호, ename 사원명
+FROM emp
+WHERE deptno = 10;
 
 #7. 월급여가 2500이상 되는 사원을 조회하시오.
-
+SELECT ename 사원명, sal 월급여
+FROM emp
+WHERE sal >= 2500;
 
 #8. 이름이 'KING'인 사원을 조회하시오.
-
+SELECT ename
+FROM emp
+WHERE ename = 'KING';
 
 #9. 사원들 중 이름이 S로 시작하는 사원의 사원번호와 이름을 조회하시오. (hint : like)
+SELECT empno, ename
+FROM emp
+WHERE ename LIKE 'S%';
 
 
 #10. 사원 이름에 T가 포함된 사원의 사원번호와 이름을 조회하시오. (hint : like)
-
+SELECT empno, ename
+FROM emp
+WHERE ename LIKE '%T%';
 
 #11. 커미션이 300, 500, 1400 인 사원의 사번,이름,커미션을 조회하시오. (hint : OR, in )
-
+SELECT empno, ename, comm
+FROM emp
+WHERE comm IN (300, 500, 1400);
 
 #12. 월급여가 1200 에서 3500 사이의 사원의 사번,이름,월급여를 조회하시오. (hint : AND, between)
-
+SELECT empno, ename, sal
+FROM emp
+WHERE sal >= 1200 AND sal <= 3500;
 
 #13. 직급이 매니저이고 부서번호가 30번인 사원의 이름,사번,직급,부서번호를 조회하시오. 
-
+SELECT ename, empno, job, deptno
+FROM emp
+WHERE job = 'MANAGER' AND deptno = 30;
 
 #14. 부서번호가 30인 아닌 사원의 사번,이름,부서번호를 조회하시오. (not)
-
+SELECT empno, ename, deptno
+FROM emp
+WHERE deptno != 30;
 
 #15. 커미션이 300, 500, 1400 이 모두 아닌 사원의 사번,이름,커미션을 조회하시오. (hint : not in)
-
+SELECT empno, ename, comm
+FROM emp
+WHERE comm NOT IN (300, 500, 1400) OR comm IS NULL;
 
 #16. 이름에 S가 포함되지 않는 사원의 사번,이름을 조회하시오. (hint : not like)
-
+SELECT empno, ename
+FROM emp
+WHERE ename NOT LIKE '%S%';
 
 #17. 급여가 1200보다 미만이거나 3700 초과하는 사원의 사번,이름,월급여를 조회하시오. (hint : not, between)
-
+SELECT empno, ename, sal
+FROM emp
+WHERE sal NOT BETWEEN 1200 AND 3700;
 
 #18. 직속상사가 NULL 인 사원의 이름과 직급을 조회하시오. (hint : is null, is not null)
-
+SELECT ename, job
+FROM emp
+WHERE mgr IS NULL;
 
 #19. 부서별 평균월급여를 구하는 쿼리 (hint : group by, avg())
-
+SELECT deptno, avg(sal)
+FROM emp
+GROUP BY deptno;
 
 #20. 부서별 전체 사원수와 커미션을 받는 사원들의 수를 구하는 쿼리 (hint : group by, count())
-
+SELECT deptno, count(*), count(comm)
+FROM emp
+GROUP BY deptno;
 
 #21. 부서별 최대 급여와 최소 급여를 구하는 쿼리 (hint : group by, min(), max())
-
+SELECT deptno, min(sal), max(sal)
+FROM emp
+GROUP BY deptno;
 
 #22. 부서별로 급여 평균 (단, 부서별 급여 평균이 2000 이상만) (hint : group by, having)
-
+SELECT deptno, avg(sal)
+FROM emp
+GROUP BY deptno
+HAVING avg(sal) >= 2000;
 
 #23. 월급여가 1000 이상인 사원만을 대상으로 부서별로 월급여 평균을 구하라. 단, 평균값이 2000 이상인 레코드만 구하라. (hint : group by, having)
-
+SELECT deptno, avg(sal)
+FROM emp
+WHERE sal >= 1000
+GROUP BY deptno
+HAVING avg(sal) >= 2000;
 
 #24. 사원명과 부서명을 조회하시오. (hint : inner join)
-
+SELECT ename 사원명, dname 부서명
+FROM emp e
+INNER JOIN dept d
+ON e.deptno = d.deptno;
 
 #25. 이름,월급여,월급여등급을 조회하시오. (hint : inner join, between)
-
+SELECT e.ename 이름, e.sal 월급여, s.grade 월급여등급
+FROM emp e
+INNER JOIN salgrade s
+ON e.sal BETWEEN s.losal AND s.hisal;
 
 #26. 이름,부서명,월급여등급을 조회하시오. 
-
+SELECT e.ename, d.dname, s.grade
+FROM emp e
+INNER JOIN dept d
+ON e.deptno = d.deptno
+INNER JOIN salgrade s
+ON e.sal BETWEEN s.losal AND s.hisal;
 
 #27. 이름,직속상사이름을 조회하시오. (hint : self join)
+SELECT e.ename 사원이름, m.ename 직속상사이름
+FROM emp e
+INNER JOIN emp m
+ON e.mgr = m.empno;
 
 #28. 이름,직속상사이름을 조회하시오.(단 직속 상사가 없는 사람도 직속상사 결과가 null값으로 나와야 함) (hint : outer join)
+SELECT e.ename 사원이름, m.ename 직속상사이름
+FROM emp e
+LEFT JOIN emp m
+ON e.mgr = m.empno;
